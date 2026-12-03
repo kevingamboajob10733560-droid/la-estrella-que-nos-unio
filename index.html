@@ -92,6 +92,18 @@
 
     const botonInstalar = document.getElementById("instalar-app");
 
+    function comprobarInstalacion() {
+        const yaInstalada =
+            window.matchMedia("(display-mode: standalone)").matches ||
+            navigator.standalone === true;
+
+        if (yaInstalada) {
+            botonInstalar.hidden = true;
+        }
+    }
+
+    comprobarInstalacion();
+
     window.addEventListener("beforeinstallprompt", (evento) => {
         evento.preventDefault();
         eventoInstalacion = evento;
@@ -101,30 +113,21 @@
 
         if (eventoInstalacion) {
             eventoInstalacion.prompt();
-
-            const resultado = await eventoInstalacion.userChoice;
-
-            if (resultado.outcome === "accepted") {
-                console.log("Aplicación instalada");
-            }
-
+            await eventoInstalacion.userChoice;
             eventoInstalacion = null;
             return;
         }
 
-        const yaInstalada =
-            window.matchMedia("(display-mode: standalone)").matches ||
-            navigator.standalone === true;
+        comprobarInstalacion();
 
-        if (yaInstalada) {
-            alert("¡Esta aplicación ya está instalada!");
-        } else {
+        if (!botonInstalar.hidden) {
             alert("En este momento tu navegador no ofrece la instalación directa. Busca «Instalar aplicación» en el menú del navegador.");
         }
     });
 
     window.addEventListener("appinstalled", () => {
         eventoInstalacion = null;
+        botonInstalar.hidden = true;
     });
 </script>
 
