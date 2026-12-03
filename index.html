@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Calendario de Adviento</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="album.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <h1>Un diciembre mágico 🎄</h1>
+        <p>24 días, 24 sorpresas y muchos recuerdos.</p>
+    </header>
+
+    <main>
+        <section id="calendario" class="calendario">
+            <!-- Aquí aparecerán nuestras 24 casillas -->
+        </section>
+
+            <footer class="firma">
+        Hecho por Kevin Gamboa
+    </footer>
+
+    </main>
+
+<!-- VENTANA DE LAS SORPRESAS -->
+<div id="ventana-dia" class="ventana-dia" aria-hidden="true">
+
+    <div class="contenido-ventana">
+
+        <button id="cerrar-ventana" class="cerrar-ventana">
+            ✕
+        </button>
+
+        <div id="emoji-ventana" class="emoji-ventana">
+            🎁
+        </div>
+
+        <h2 id="titulo-ventana">
+            Una sorpresa para ti
+        </h2>
+<audio id="audio-ventana" controls>
+    Tu navegador no admite la reproducción de audio.
+</audio>
+
+<button id="leer-historia" type="button">
+    🔊 Escuchar historia
+</button>
+        <p id="mensaje-ventana">
+            Cada día guarda un recuerdo especial.
+        </p>
+
+        <div id="multimedia-ventana"></div>
+
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+    <script src="album.js"></script>
+    
+</body>
+</html>

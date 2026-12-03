@@ -1,0 +1,233 @@
+
+/* =================================
+   CALENDARIO DE ADVIENTO 2026
+   ================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background:
+        radial-gradient(circle at top, #385443, transparent 55%),
+        linear-gradient(135deg, #102c25, #183d30, #10251f);
+    color: #fff5df;
+    overflow-x: hidden;
+    padding: 35px 20px;
+}
+
+.encabezado {
+    text-align: center;
+    margin: 20px auto 45px;
+}
+
+.encabezado h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #f4d69b;
+    margin-bottom: 15px;
+    text-shadow: 0 3px 15px #0008;
+}
+
+.encabezado p {
+    color: #e9dfc9;
+    font-size: 1.1rem;
+}
+
+.calendario {
+    width: min(100%, 950px);
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    align-items: center;
+}
+
+.casilla {
+    min-height: 145px;
+    border: 2px solid #e3c58b;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #a64d49, #71342f);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 8px 18px #0005;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.casilla:hover {
+    transform: translateY(-7px) scale(1.04);
+    box-shadow: 0 12px 25px #0007;
+}
+
+.casilla .numero {
+    font-size: 2rem;
+    color: #fff1d2;
+}
+
+.casilla .emoji {
+    font-size: 2.3rem;
+}
+
+.casilla.especial {
+    background: linear-gradient(145deg, #d4aa65, #805329);
+    border: 3px solid #ffe3a4;
+    min-height: 190px;
+}
+
+.casilla.dia-7 {
+    background: linear-gradient(145deg, #6d3c70, #a34855);
+}
+
+@media (max-width: 600px) {
+    .calendario {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .casilla {
+        min-height: 115px;
+    }
+}
+
+/* DISTRIBUCIÓN IRREGULAR DE LAS CASILLAS */
+
+@media (min-width: 601px) {
+    .casilla:not(.especial):nth-child(5n+1) {
+        min-height: 185px;
+        transform: rotate(-2deg);
+    }
+
+    .casilla:not(.especial):nth-child(5n+2) {
+        min-height: 135px;
+        transform: rotate(1.5deg);
+    }
+
+    .casilla:not(.especial):nth-child(5n+3) {
+        min-height: 165px;
+        transform: rotate(-1deg);
+    }
+
+    .casilla:not(.especial):nth-child(5n+4) {
+        min-height: 145px;
+        transform: rotate(2deg);
+    }
+
+    .casilla:not(.especial):nth-child(5n) {
+        min-height: 200px;
+        transform: rotate(-1.5deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .casilla:not(.especial):nth-child(5n+1) {
+        min-height: 155px;
+    }
+
+    .casilla:not(.especial):nth-child(5n+2) {
+        min-height: 115px;
+    }
+
+    .casilla:not(.especial):nth-child(5n+3) {
+        min-height: 145px;
+    }
+}
+
+/* =================================
+   VENTANA DE LAS SORPRESAS
+================================= */
+
+.ventana-dia {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.78);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.ventana-dia.activa {
+    display: flex;
+}
+
+.contenido-ventana {
+    position: relative;
+    width: min(100%, 520px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 45px 30px;
+    text-align: center;
+    color: #fff4df;
+    background: linear-gradient(145deg, #214c38, #102d24);
+    border: 3px solid #e8c77e;
+    border-radius: 24px;
+    box-shadow: 0 0 35px #e8c77e55;
+    animation: aparecer 0.35s ease;
+}
+
+.cerrar-ventana {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: #e8c77e;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.emoji-ventana {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.contenido-ventana h2 {
+    color: #e8c77e;
+    font-size: 2rem;
+    margin-bottom: 18px;
+}
+
+.contenido-ventana p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ILUSTRACIONES DE LAS SORPRESAS */
+.imagen-sorpresa {
+    display: block;
+    width: 100%;
+    max-width: 430px;
+    height: auto;
+    margin: 25px auto;
+    border-radius: 16px;
+    object-fit: contain;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Firma discreta */
+.firma {
+    text-align: center;
+    font-size: 11px;
+    color: #d6c18a;
+    opacity: 0.75;
+    padding: 18px 0;
+}
