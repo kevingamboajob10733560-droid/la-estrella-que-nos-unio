@@ -14,10 +14,17 @@
 </head>
 <body>
 
-    <header class="encabezado">
+        <header class="encabezado">
         <h1>Un diciembre mágico 🎄</h1>
         <p>24 días, 24 sorpresas y muchos recuerdos.</p>
     </header>
+
+    <div style="text-align: center; margin: 18px auto;">
+        <button id="instalar-app" type="button"
+            style="padding: 12px 22px; border: none; border-radius: 10px; background: #d9b45b; color: #102c25; font-size: 15px; font-weight: bold; cursor: pointer;">
+            📲 Instalar aplicación
+        </button>
+    </div>
 
     <main>
         <section id="calendario" class="calendario">
@@ -78,6 +85,49 @@
         });
     }
 </script>
+
+
+<script>
+    let eventoInstalacion = null;
+
+    const botonInstalar = document.getElementById("instalar-app");
+
+    window.addEventListener("beforeinstallprompt", (evento) => {
+        evento.preventDefault();
+        eventoInstalacion = evento;
+    });
+
+    botonInstalar.addEventListener("click", async () => {
+
+        if (eventoInstalacion) {
+            eventoInstalacion.prompt();
+
+            const resultado = await eventoInstalacion.userChoice;
+
+            if (resultado.outcome === "accepted") {
+                console.log("Aplicación instalada");
+            }
+
+            eventoInstalacion = null;
+            return;
+        }
+
+        const yaInstalada =
+            window.matchMedia("(display-mode: standalone)").matches ||
+            navigator.standalone === true;
+
+        if (yaInstalada) {
+            alert("¡Esta aplicación ya está instalada!");
+        } else {
+            alert("En este momento tu navegador no ofrece la instalación directa. Busca «Instalar aplicación» en el menú del navegador.");
+        }
+    });
+
+    window.addEventListener("appinstalled", () => {
+        eventoInstalacion = null;
+    });
+</script>
+
 
 </body>
 </html>
